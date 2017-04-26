@@ -1,6 +1,7 @@
 Modron_Duodrone is a hierarchy of classes representing objects that will be drawn on screen.
 
 PLObject
+
 The base class is PLObject.
 
 What things do all objects have?
@@ -24,4 +25,13 @@ What things do all objects do, or have done to them?
 * contains / collision / intersects () - it is common for animated games to implement collision detection. How should this be done? Is this something that should be a non-class helper function? Simple shapes are straight-forward. What about unusual shapes?
 * selection - I had originally considered the concept of objects knowing when they had been "selected" so that they could modify their appearance. However, I am no longer sure this makes sense. In many cases the concept will simply not apply. In others, it may be more complicated. What about an object that changes its appearance each time it is touched? Should the object itself know how to handle this? Or does this kind of thing need to be handled by the app, which would use the PLObject primitives to make whatever changes were necessary?
 
+# Examples Of Objects
+
+## A Playing Card
+
+A playing card has two main aspects: the meaning of the card and its visual presentation to the player. The meaning will be represented directly in the PlayingCard class, while the visual part will be represented by a PLObject inside the PlayingCard class. 
+
+During game play, an individual card will be in several different states. At the beginning, it will likely be in a deck, which means that it will not be displayed. It could then move to a player's hand, where it might be displayed at all times, or maybe there is a separate screen for displaying the cards in the hand. Next, the card could be put into play on the game board. Again, the card could be displayed on the screen, or it could be hidden on a separate screen. Eventually it might wind up on a discard pile, which is like a deck but often with the top card face up, which means it might be displayed to the player. If so, it would eventually be covered by the next card added to the discard pile. It might eventually be shuffled back into the original deck, and the whole cycle starts over again.
+
+From this description, we can see that an individual card will only be displayed on the screen in certain circumstances, and probably for only a limited part of its existence. When the card is not being displayed, it doesn't have a location, let alone a velocity or anything else. At this point it is the responsibility of the app to manage its context; the PLObject portion does not have any concept of decks or hands or piles.
 
